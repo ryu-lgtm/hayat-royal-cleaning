@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayat Royal Cleaning Services - Professional Cleaning in Al Ain</title>
+<meta name="description" content="Reliable cleaning services in Al Ain for homes, villas, offices, and move-in/move-out cleaning. Fast response, professional team, easy booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --royal-blue: #1f2120;
+  --dark-blue: #151615;
+  --gold: #C7992E;
+  --gold-hover: #b0851f;
+  --white: #FFFFFF;
+  --light-gray: #F5F6F8;
+  --dark-text: #212121;
+  --gray-text: #666666;
+  --light-text: #999999;
+  --green: #25D366;
+  --border: #E8E8E8;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--dark-text); line-height: 1.6; overflow-x: hidden; }
+html[dir="rtl"] body { font-family: 'Tajawal', sans-serif; }
+a { text-decoration: none; color: inherit; transition: color 0.2s; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* TOP BAR */
+.top-bar { background: #1f2120; padding: 10px 0; position: relative; z-index: 101; }
+.top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.top-bar__address { color: var(--white); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.top-bar__contact { display: flex; gap: 24px; align-items: center; }
+.top-bar__contact a { color: var(--white); font-size: 13px; display: flex; align-items: center; gap: 6px; transition: opacity 0.2s; }
+.top-bar__contact a:hover { opacity: 0.8; }
+
+/* NAVBAR */
+.navbar { background: transparent; position: absolute; top: 44px; left: 0; right: 0; z-index: 100; border-bottom: none; }
+.navbar.scrolled { position: fixed; top: 0; background: rgba(31,33,32,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.navbar .container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo__img { height: 56px; width: auto; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.85); position: relative; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 600; }
+.nav-links a.active::after { content: ''; position: absolute; bottom: -8px; left: 0; right: 0; height: 2px; background: var(--gold); border-radius: 2px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.25s; }
+.btn--gold { background: var(--gold); color: var(--white); }
+.btn--gold:hover { background: var(--gold-hover); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(199,153,46,0.35); }
+.btn--blue { background: var(--royal-blue); color: var(--white); }
+.btn--blue:hover { background: var(--dark-blue); transform: translateY(-1px); }
+.btn--outline { background: transparent; border: 2px solid var(--white); color: var(--white); border-radius: 50px; }
+.btn--outline:hover { background: var(--white); color: var(--royal-blue); }
+.btn--nav-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.5); color: var(--white); border-radius: 50px; padding: 10px 28px; font-size: 14px; }
+.btn--nav-outline:hover { background: var(--white); color: var(--royal-blue); border-color: var(--white); }
+.btn--green { background: var(--green); color: var(--white); }
+.btn--green:hover { background: #20bd5a; transform: translateY(-1px); }
+.nav-cta { display: flex; gap: 10px; align-items: center; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+/* LANG TOGGLE */
+.lang-toggle { display: flex; align-items: center; background: rgba(255,255,255,0.1); border-radius: 50px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); }
+.lang-toggle button { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; padding: 7px 14px; cursor: pointer; transition: all 0.25s; font-family: inherit; letter-spacing: 0.5px; }
+.lang-toggle button.active { background: var(--gold); color: var(--white); }
+.lang-toggle button:hover:not(.active) { color: var(--white); }
+
+/* HERO */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.hero__bg {
+  position: absolute; inset: 0;
+  background: url('heropage.png') center center / cover no-repeat;
+}
+.hero__bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(31,33,32,0.82) 0%, rgba(31,33,32,0.55) 50%, rgba(31,33,32,0.25) 100%);
+}
+html[dir="rtl"] .hero__bg::after {
+  background: linear-gradient(to left, rgba(31,33,32,0.82) 0%, rgba(31,33,32,0.55) 50%, rgba(31,33,32,0.25) 100%);
+}
+.hero .container { position: relative; z-index: 2; display: flex; align-items: center; padding-top: 160px; padding-bottom: 100px; }
+.hero__content { max-width: 720px; }
+.hero__title { font-size: 62px; font-weight: 800; line-height: 1.12; color: var(--white); margin-bottom: 24px; letter-spacing: -1px; }
+html[dir="rtl"] .hero__title { letter-spacing: 0; }
+.hero__title span { color: var(--gold); }
+.hero__subtitle { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 44px; max-width: 520px; }
+.hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.btn--hero { background: #1f2120; color: var(--white); padding: 18px 40px; border-radius: 50px; font-size: 16px; font-weight: 600; box-shadow: 0 4px 20px rgba(31,33,32,0.4); }
+.btn--hero:hover { background: #333533; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(31,33,32,0.5); }
+.hero__scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.4); font-size: 12px; }
+.hero__scroll-hint .arrow { width: 28px; height: 28px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: bounceDown 2s infinite; }
+@keyframes bounceDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* WHY CHOOSE US */
+.why-section { padding: 100px 0; }
+.why-section .container { display: flex; align-items: center; gap: 80px; }
+.why__image { flex: 0 0 500px; position: relative; }
+.why__image-frame { width: 500px; height: 420px; border-radius: 20px; background: var(--light-gray); overflow: hidden; position: relative; }
+.why__image-cta { position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(31,33,32,0.92); backdrop-filter: blur(8px); color: var(--white); padding: 16px 22px; border-radius: 12px; font-size: 14px; font-weight: 500; }
+.why__content { flex: 1; }
+.section-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 12px; }
+.section-title { font-size: 36px; font-weight: 800; line-height: 1.2; color: var(--dark-text); margin-bottom: 20px; }
+.section-desc { font-size: 15px; color: var(--gray-text); line-height: 1.8; margin-bottom: 32px; }
+.why__list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.why__list li { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; }
+.why__list li .check { width: 28px; height: 28px; background: rgba(31,33,32,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--royal-blue); font-size: 14px; flex-shrink: 0; }
+
+/* STATS BAR */
+.stats-bar { background: var(--royal-blue); padding: 48px 0; }
+.stats-bar .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.stat-item { text-align: center; color: var(--white); }
+.stat-item__number { font-size: 48px; font-weight: 800; margin-bottom: 4px; }
+.stat-item__number span { color: var(--gold); }
+.stat-item__label { font-size: 14px; opacity: 0.7; font-weight: 500; }
+
+/* SERVICES */
+.services-section { padding: 100px 0; background: var(--light-gray); }
+.services-section .section-header { text-align: center; margin-bottom: 56px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.service-card { background: var(--white); border-radius: 16px; padding: 36px 28px; transition: all 0.3s; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.service-card__icon { width: 56px; height: 56px; background: rgba(31,33,32,0.06); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--royal-blue); font-size: 26px; }
+.service-card:hover .service-card__icon { background: var(--royal-blue); color: var(--white); }
+.service-card__title { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--dark-text); }
+.service-card__desc { font-size: 14px; color: var(--gray-text); line-height: 1.7; margin-bottom: 20px; }
+
+/* FEATURE BANNER */
+.feature-banner { position: relative; padding: 120px 0; overflow: hidden; }
+.feature-banner__bg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--dark-blue) 0%, var(--royal-blue) 100%); }
+.feature-banner__bg::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.feature-banner .container { position: relative; z-index: 2; text-align: center; }
+.feature-banner .section-title { color: var(--white); font-size: 40px; margin-bottom: 12px; }
+.feature-banner .section-desc { color: rgba(255,255,255,0.75); max-width: 600px; margin: 0 auto 48px; }
+.feature-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.feature-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 40px 28px; text-align: center; transition: all 0.3s; }
+.feature-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+.feature-card__icon { width: 64px; height: 64px; margin: 0 auto 20px; background: rgba(199,153,46,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--gold); }
+.feature-card__title { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.feature-card__desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+/* CONTACT FORM */
+.contact-section { padding: 100px 0; }
+.contact-section .container { display: flex; gap: 80px; align-items: flex-start; }
+.contact__info { flex: 1; }
+.contact__info .section-desc { margin-bottom: 36px; }
+.contact__details { display: flex; flex-direction: column; gap: 20px; }
+.contact__detail { display: flex; gap: 14px; align-items: flex-start; }
+.contact__detail .icon { width: 44px; height: 44px; background: rgba(31,33,32,0.06); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--royal-blue); font-size: 18px; flex-shrink: 0; }
+.contact__detail .text { font-size: 14px; color: var(--gray-text); }
+.contact__detail .text strong { display: block; color: var(--dark-text); font-size: 15px; margin-bottom: 2px; }
+.contact__form-wrap { flex: 0 0 520px; background: var(--white); border-radius: 20px; padding: 40px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+.contact__form-wrap h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.contact__form-wrap .form-subtitle { font-size: 14px; color: var(--gray-text); margin-bottom: 28px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--dark-text); }
+.form-group input, .form-group select, .form-group textarea { padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; color: var(--dark-text); background: var(--light-gray); transition: border-color 0.2s; outline: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--royal-blue); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23666'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+html[dir="rtl"] .form-group select { background-position: left 14px center; }
+.form-submit { margin-top: 8px; }
+.form-submit .btn { width: 100%; justify-content: center; padding: 14px; font-size: 15px; }
+
+/* TESTIMONIALS */
+.testimonials-section { padding: 100px 0; background: var(--light-gray); }
+.testimonials-section .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.testimonial-card { background: var(--white); border-radius: 16px; padding: 32px; border: 1px solid var(--border); transition: all 0.3s; }
+.testimonial-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.testimonial__stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+.testimonial__text { font-size: 14px; color: var(--gray-text); line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+.testimonial__author { display: flex; align-items: center; gap: 12px; }
+.testimonial__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--royal-blue); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+.testimonial__name { font-size: 15px; font-weight: 600; color: var(--dark-text); }
+.testimonial__role { font-size: 12px; color: var(--light-text); }
+
+/* CTA BANNER */
+.cta-banner { padding: 80px 0; background: linear-gradient(135deg, var(--dark-blue), var(--royal-blue)); text-align: center; }
+.cta-banner .section-title { color: var(--white); margin-bottom: 16px; }
+.cta-banner .section-title span { color: var(--gold); }
+.cta-banner .section-desc { color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 36px; }
+.cta-banner__buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* FOOTER */
+.footer { background: var(--dark-blue); padding: 60px 0 0; color: var(--white); }
+.footer .container { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer__brand p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-top: 16px; }
+.footer__title { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+.footer__links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer__links li a { font-size: 14px; color: rgba(255,255,255,0.6); }
+.footer__links li a:hover { color: var(--gold); }
+.footer__contact-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 14px; }
+.footer__bottom { padding: 20px 0; }
+.footer__bottom .container { display: flex; justify-content: space-between; align-items: center; }
+.footer__bottom p { font-size: 13px; color: rgba(255,255,255,0.4); }
+.footer__socials { display: flex; gap: 16px; }
+.footer__socials a { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); transition: all 0.2s; font-size: 14px; }
+.footer__socials a:hover { background: var(--gold); color: var(--white); }
+.footer .logo__img { height: 48px; }
+
+/* STICKY MOBILE BAR */
+.sticky-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); padding: 10px 16px; z-index: 200; gap: 10px; }
+.sticky-bar a { flex: 1; text-align: center; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero .container { flex-direction: column; text-align: center; }
+  .hero__content { max-width: 100%; }
+  .hero__buttons { justify-content: center; }
+  .why-section .container { flex-direction: column; }
+  .why__image { flex: none; width: 100%; }
+  .why__image-frame { width: 100%; }
+  .contact-section .container { flex-direction: column; }
+  .contact__form-wrap { flex: none; width: 100%; }
+  .footer .container { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .top-bar { display: none; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0; background: rgba(31,33,32,0.95); backdrop-filter: blur(12px); padding: 24px; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: var(--shadow); }
+  .nav-links.open a { color: rgba(255,255,255,0.85); }
+  .hero { min-height: 85vh; }
+  .hero__title { font-size: 36px; }
+  .hero .container { padding-top: 140px; }
+  .stats-bar .container { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .stat-item__number { font-size: 36px; }
+  .services-grid, .feature-cards, .testimonials-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .testimonials-section .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer .container { grid-template-columns: 1fr; }
+  .sticky-bar { display: flex; }
+  body { padding-bottom: 72px; }
+  .section-title { font-size: 28px; }
+  .lang-toggle button { padding: 6px 10px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar__address">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span data-i18n="topbar_address">Al Ain, Abu Dhabi, United Arab Emirates</span>
+    </div>
+    <div class="top-bar__contact">
+      <a href="tel:+971588002455">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 5.18 2 2 0 015.11 3h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.34a2 2 0 01-.45 2.11L8.09 11.4a16 16 0 006.51 6.51l2.22-2.22a2 2 0 012.11-.45c.74.32 1.53.55 2.34.68a2 2 0 011.72 2z"/></svg>
+        +971 58 800 2455
+      </a>
+      <a href="https://wa.me/971588002455" style="color: #25D366;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        +971 58 800 2455
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="logo">
+      <img src="logohayat.jpg" alt="Hayat Royal Cleaning Services" class="logo__img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="active" data-i18n="nav_home">Home</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#areas" data-i18n="nav_areas">Areas</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <div class="lang-toggle">
+        <button id="langEN" class="active" onclick="setLang('en')">EN</button>
+        <button id="langAR" onclick="setLang('ar')">AR</button>
+      </div>
+      <a href="#contact" class="btn btn--nav-outline" data-i18n="nav_cta">Get in Touch</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="container">
+    <div class="hero__content">
+      <h1 class="hero__title" data-i18n="hero_title">Let Us Handle the Mess — We'll Bring a Radiant Glow to Your Living Space</h1>
+      <p class="hero__subtitle" data-i18n="hero_subtitle">Take a step towards a cleaner, fresher, and more inviting space with our top-notch cleaning services.</p>
+      <div class="hero__buttons">
+        <a href="#quote" class="btn btn--hero" data-i18n="hero_cta">Book an Appointment</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll-hint">
+    <div class="arrow">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US / ABOUT -->
+<section class="why-section" id="about">
+  <div class="container">
+    <div class="why__image">
+      <div class="why__image-frame">
+        <img src="about-us.png" alt="Hayat Royal professional cleaning team" style="width:100%;height:100%;object-fit:cover;">
+        <div class="why__image-cta" data-i18n="about_img_cta">Leave the Mess to Our Experts — Schedule a Cleaning Appointment Now!</div>
+      </div>
+      <div style="position:absolute;bottom:-20px;right:-16px;background:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 8px 32px rgba(0,0,0,0.12);display:flex;align-items:center;gap:12px;z-index:2;" class="team-badge">
+        <div style="display:flex;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1f2120;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid #fff;" data-i18n="badge_a">A</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:#1f2120;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-left:-10px;border:2px solid #fff;" class="badge-b" data-i18n="badge_b">B</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:#C7992E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-left:-10px;border:2px solid #fff;" class="badge-c" data-i18n="badge_c">C</div>
+        </div>
+        <div style="font-size:13px;color:#666;"><strong style="display:block;color:#212121;font-size:15px;" data-i18n="badge_count">20+ Team</strong><span data-i18n="badge_label">Professional Staff</span></div>
+      </div>
+    </div>
+    <div class="why__content">
+      <div class="section-label" data-i18n="about_label">About Us</div>
+      <h2 class="section-title" data-i18n="about_title">Why You Should Choose Hayat Royal</h2>
+      <p class="section-desc" data-i18n="about_desc">We understand the importance of a clean and healthy environment, whether it's your home, office, or any other space. Maintaining cleanliness is essential for your well-being, and that's why we offer a range of professional cleaning services.</p>
+      <ul class="why__list">
+        <li><span class="check">&#10003;</span> <span data-i18n="about_check1">Professional Floor &amp; Carpet Cleaning</span></li>
+        <li><span class="check">&#10003;</span> <span data-i18n="about_check2">Full Deep Cleaning Services</span></li>
+        <li><span class="check">&#10003;</span> <span data-i18n="about_check3">Fast Response &amp; Booking</span></li>
+        <li><span class="check">&#10003;</span> <span data-i18n="about_check4">Flexible Schedule That Works for You</span></li>
+      </ul>
+      <a href="#quote" class="btn btn--gold" data-i18n="about_cta">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stat-item">
+      <div class="stat-item__number">5<span>+</span></div>
+      <div class="stat-item__label" data-i18n="stat_years">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">20<span>+</span></div>
+      <div class="stat-item__label" data-i18n="stat_team">Team Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">1K<span>+</span></div>
+      <div class="stat-item__label" data-i18n="stat_clients">Satisfied Clients</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">4.8<span>&#9733;</span></div>
+      <div class="stat-item__label" data-i18n="stat_rating">Google Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="services_label">Our Services</div>
+      <h2 class="section-title" data-i18n="services_title">What We Do</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card__icon">&#127968;</div>
+        <h3 class="service-card__title" data-i18n="svc1_title">Home Cleaning</h3>
+        <p class="service-card__desc" data-i18n="svc1_desc">Complete housekeeping services for homes and villas. Dusting, mopping, sanitizing — we handle it all so you can relax.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">&#127970;</div>
+        <h3 class="service-card__title" data-i18n="svc2_title">Office Cleaning</h3>
+        <p class="service-card__desc" data-i18n="svc2_desc">Keep your workspace professional and hygienic. We clean offices, meeting rooms, and common areas efficiently.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">&#128715;</div>
+        <h3 class="service-card__title" data-i18n="svc3_title">Upholstery Cleaning</h3>
+        <p class="service-card__desc" data-i18n="svc3_desc">Professional cleaning for sofas, carpets, curtains, and all upholstered furniture. Restoring freshness to your furnishings.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">&#128167;</div>
+        <h3 class="service-card__title" data-i18n="svc4_title">Tank Cleaning</h3>
+        <p class="service-card__desc" data-i18n="svc4_desc">Thorough water tank cleaning and sanitization to ensure safe, clean water for your home or building.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">&#128703;</div>
+        <h3 class="service-card__title" data-i18n="svc5_title">Pressure Washing</h3>
+        <p class="service-card__desc" data-i18n="svc5_desc">High-pressure cleaning for outdoor areas, driveways, walls, and building exteriors. Removing stubborn dirt and grime.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">&#128027;</div>
+        <h3 class="service-card__title" data-i18n="svc6_title">Pest Control</h3>
+        <p class="service-card__desc" data-i18n="svc6_desc">Effective pest control solutions to keep your home and office free from insects and pests. Safe and reliable treatments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BANNER -->
+<section class="feature-banner">
+  <div class="feature-banner__bg"></div>
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);" data-i18n="feature_label">Why Choose Us</div>
+    <h2 class="section-title" style="color: white;" data-i18n="feature_title" data-i18n-html="true">Expert Cleaning, Flawless Results —<br>Discover the Difference with Hayat Royal</h2>
+    <p class="section-desc" data-i18n="feature_desc">From homes and offices to upholstery and tanks, we deliver professional cleaning across Al Ain with care and reliability.</p>
+    <div class="feature-cards">
+      <div class="feature-card">
+        <div class="feature-card__icon">&#127968;</div>
+        <h3 class="feature-card__title" data-i18n="feat1_title">Full House Cleaning</h3>
+        <p class="feature-card__desc" data-i18n="feat1_desc">Complete home and villa cleaning — every room, every corner, spotless and fresh.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">&#127807;</div>
+        <h3 class="feature-card__title" data-i18n="feat2_title">Garden Cleaning</h3>
+        <p class="feature-card__desc" data-i18n="feat2_desc">Outdoor and garden maintenance to keep your exterior spaces clean and inviting.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">&#129529;</div>
+        <h3 class="feature-card__title" data-i18n="feat3_title">Carpet Cleaning</h3>
+        <p class="feature-card__desc" data-i18n="feat3_desc">Deep carpet cleaning that removes stains, dust, and allergens for a healthier home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / QUOTE FORM -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact__info">
+      <div class="section-label" data-i18n="contact_label">Contact Us</div>
+      <h2 class="section-title" data-i18n="contact_title">Contact Us Today — Let Us Assist You in Getting a Tidier Space!</h2>
+      <p class="section-desc" data-i18n="contact_desc">Trust us to handle the dirt so you can focus on what matters most. Reach out today and let us transform your home, villa, or office.</p>
+      <div class="contact__details">
+        <div class="contact__detail">
+          <div class="icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 5.18 2 2 0 015.11 3h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.34a2 2 0 01-.45 2.11L8.09 11.4a16 16 0 006.51 6.51l2.22-2.22a2 2 0 012.11-.45c.74.32 1.53.55 2.34.68a2 2 0 011.72 2z"/></svg>
+          </div>
+          <div class="text"><strong data-i18n="detail_phone">Phone</strong><span class="ltr">+971 58 800 2455</span></div>
+        </div>
+        <div class="contact__detail">
+          <div class="icon" style="color: var(--green);">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+          </div>
+          <div class="text"><strong data-i18n="detail_whatsapp">WhatsApp</strong><span class="ltr">+971 58 800 2455</span></div>
+        </div>
+        <div class="contact__detail">
+          <div class="icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="text"><strong data-i18n="detail_area">Service Area</strong><span data-i18n="detail_area_val">Al Ain, Abu Dhabi, UAE</span></div>
+        </div>
+        <div class="contact__detail">
+          <div class="icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div class="text"><strong data-i18n="detail_hours">Business Hours</strong><span data-i18n="detail_hours_val">Saturday – Thursday: 8:00 AM – 8:00 PM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact__form-wrap" id="quote">
+      <h3 data-i18n="form_title">Request a Free Quote</h3>
+      <p class="form-subtitle" data-i18n="form_subtitle">Fill in the details below and we'll get back to you quickly.</p>
+      <form onsubmit="event.preventDefault(); document.getElementById('formSuccess').style.display='flex';">
+        <div class="form-grid">
+          <div class="form-group">
+            <label data-i18n="form_fname">First Name</label>
+            <input type="text" data-i18n-placeholder="form_fname_ph" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_lname">Last Name</label>
+            <input type="text" data-i18n-placeholder="form_lname_ph" placeholder="Your last name">
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_phone">Phone Number</label>
+            <input type="tel" placeholder="+971 58 800 2455" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_wa">WhatsApp Number</label>
+            <input type="tel" placeholder="+971 58 800 2455">
+          </div>
+          <div class="form-group full">
+            <label data-i18n="form_type">Type of Cleaning</label>
+            <select required id="serviceSelect">
+              <option value="" disabled selected data-i18n="form_select">Select a service</option>
+              <option value="home" data-i18n="opt_home">Home Cleaning</option>
+              <option value="office" data-i18n="opt_office">Office Cleaning</option>
+              <option value="upholstery" data-i18n="opt_upholstery">Upholstery Cleaning</option>
+              <option value="tank" data-i18n="opt_tank">Tank Cleaning</option>
+              <option value="pressure" data-i18n="opt_pressure">Pressure Washing</option>
+              <option value="pest" data-i18n="opt_pest">Pest Control</option>
+              <option value="carpet" data-i18n="opt_carpet">Carpet Cleaning</option>
+              <option value="garden" data-i18n="opt_garden">Garden Cleaning</option>
+              <option value="other" data-i18n="opt_other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_location">Location</label>
+            <input type="text" data-i18n-placeholder="form_location_ph" placeholder="Your area in Al Ain">
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_date">Preferred Date</label>
+            <input type="text" data-i18n-placeholder="form_date_ph" placeholder="DD / MM / YYYY" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
+          </div>
+          <div class="form-group full">
+            <label data-i18n="form_notes">Additional Notes</label>
+            <textarea data-i18n-placeholder="form_notes_ph" placeholder="Property size, special requests, etc."></textarea>
+          </div>
+          <div class="form-group full form-submit">
+            <button type="submit" class="btn btn--gold">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+              <span data-i18n="form_submit">Request a Free Quote</span>
+            </button>
+          </div>
+        </div>
+      </form>
+      <div id="formSuccess" style="display:none;margin-top:20px;padding:16px;background:#e8f5e9;border-radius:10px;color:#2e7d32;font-weight:600;font-size:14px;align-items:center;gap:8px;">
+        <span data-i18n="form_success">&#10003; Thank you! We'll contact you shortly via WhatsApp or phone.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label" data-i18n="reviews_label">Testimonials</div>
+        <h2 class="section-title" data-i18n="reviews_title">Best Clients — Our Clients</h2>
+      </div>
+      <a href="#" class="btn btn--blue" style="padding:10px 24px;font-size:13px;" data-i18n="reviews_more">View More</a>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial__text" data-i18n="review1_text">"I was amazed by the level of cleanliness achieved by their cleaning service. They went above and beyond, paying attention to every detail. My home has never looked better. Highly recommended!"</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar" data-i18n="review1_avatar">A</div>
+          <div><div class="testimonial__name" data-i18n="review1_name">Ahmed S.</div><div class="testimonial__role" data-i18n="review1_role">Villa Owner, Al Ain</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial__text" data-i18n="review2_text">"The window cleaning service possibilities are limitless with this company, with wonderful crystal clear and the difference it made to the overall appearance of my home was incredible. I couldn't be happier."</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar" data-i18n="review2_avatar">J</div>
+          <div><div class="testimonial__name" data-i18n="review2_name">John M.</div><div class="testimonial__role" data-i18n="review2_role">Apartment Tenant</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial__text" data-i18n="review3_text">"Fast and reliable! I found Hayat Royal cleaning and they did not disappoint. They managed extensive move-in cleaning for our flat. Service was good as new. Thank you!"</p>
+        <div class="testimonial__author">
+          <div class="testimonial__avatar" data-i18n="review3_avatar">M</div>
+          <div><div class="testimonial__name" data-i18n="review3_name">Mika R.</div><div class="testimonial__role" data-i18n="review3_role">Property Manager</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2 class="section-title" data-i18n="cta_title" data-i18n-html="true">Revitalize Your Area with Our<br>Dedicated <span>Cleaning Experts</span></h2>
+    <p class="section-desc" data-i18n="cta_desc">Professional cleaning that transforms your space. Book today for a spotless home, villa, or office in Al Ain.</p>
+    <div class="cta-banner__buttons">
+      <a href="#quote" class="btn btn--gold" style="padding:16px 36px;font-size:15px;" data-i18n="cta_book">Book an Appointment</a>
+      <a href="https://wa.me/971588002455" class="btn btn--green" style="padding:16px 36px;font-size:15px;">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        <span data-i18n="cta_wa">WhatsApp Us</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__brand">
+      <a href="#" class="logo">
+        <img src="logohayat.jpg" alt="Hayat Royal Cleaning Services" class="logo__img">
+      </a>
+      <p data-i18n="footer_desc">Hayat Royal provides professional cleaning services in Al Ain — housekeeping, office cleaning, upholstery, tank cleaning, pressure washing, and pest control. Reliable service, quick response.</p>
+      <p style="margin-top:10px;"><a href="https://www.hayatroyall.com" style="color:var(--gold);font-weight:600;">www.hayatroyall.com</a></p>
+    </div>
+    <div>
+      <div class="footer__title" data-i18n="footer_links">Quick Links</div>
+      <ul class="footer__links">
+        <li><a href="#" data-i18n="nav_home">Home</a></li>
+        <li><a href="#services" data-i18n="nav_services">Services</a></li>
+        <li><a href="#about" data-i18n="footer_aboutus">About Us</a></li>
+        <li><a href="#areas" data-i18n="footer_areas">Service Areas</a></li>
+        <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__title" data-i18n="footer_services">Services</div>
+      <ul class="footer__links">
+        <li><a href="#" data-i18n="svc1_title">Home Cleaning</a></li>
+        <li><a href="#" data-i18n="svc2_title">Office Cleaning</a></li>
+        <li><a href="#" data-i18n="svc3_title">Upholstery Cleaning</a></li>
+        <li><a href="#" data-i18n="svc4_title">Tank Cleaning</a></li>
+        <li><a href="#" data-i18n="svc5_title">Pressure Washing</a></li>
+        <li><a href="#" data-i18n="svc6_title">Pest Control</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__title" data-i18n="footer_contact">Contact Us</div>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="footer_address">Al Ain, Abu Dhabi, UAE</span>
+      </div>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 5.18 2 2 0 015.11 3h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.34a2 2 0 01-.45 2.11L8.09 11.4a16 16 0 006.51 6.51l2.22-2.22a2 2 0 012.11-.45c.74.32 1.53.55 2.34.68a2 2 0 011.72 2z"/></svg>
+        <span class="ltr">+971 58 800 2455</span>
+      </div>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="color:var(--green)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        <span class="ltr">+971 58 800 2455</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <p data-i18n="footer_copy">&copy; 2026 Hayat Royal General Cleaning L.L.C. All Rights Reserved.</p>
+      <div class="footer__socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Google">G</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="sticky-bar">
+  <a href="tel:+971588002455" class="btn btn--blue" style="padding:12px 8px;font-size:13px;">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 5.18 2 2 0 015.11 3h3"/></svg>
+    <span data-i18n="sticky_call">Call</span>
+  </a>
+  <a href="https://wa.me/971588002455" class="btn btn--green" style="padding:12px 8px;font-size:13px;" data-i18n="sticky_wa">WhatsApp</a>
+  <a href="#quote" class="btn btn--gold" style="padding:12px 8px;font-size:13px;" data-i18n="sticky_quote">Get Quote</a>
+</div>
+
+<script>
+/* ========== TRANSLATIONS ========== */
+const translations = {
+  ar: {
+    topbar_address: 'العين، أبوظبي، الإمارات العربية المتحدة',
+    nav_home: 'الرئيسية',
+    nav_services: 'خدماتنا',
+    nav_about: 'من نحن',
+    nav_areas: 'مناطق الخدمة',
+    nav_reviews: 'آراء العملاء',
+    nav_contact: 'تواصل معنا',
+    nav_cta: 'تواصل معنا',
+    hero_title: 'دعنا نتولى الأمر — سنضفي بريقاً مشرقاً على مساحتك',
+    hero_subtitle: 'اتخذ خطوة نحو مساحة أنظف وأعذب وأكثر جاذبية مع خدمات التنظيف الاحترافية لدينا.',
+    hero_cta: 'احجز موعدك الآن',
+    about_img_cta: 'اترك الفوضى لخبرائنا — احجز موعد التنظيف الآن!',
+    badge_a: 'أ', badge_b: 'ب', badge_c: 'ج',
+    badge_count: '+20 فرد', badge_label: 'فريق عمل محترف',
+    about_label: 'من نحن',
+    about_title: 'لماذا تختار حياة رويال؟',
+    about_desc: 'نحن ندرك أهمية البيئة النظيفة والصحية، سواء كان ذلك في منزلك أو مكتبك أو أي مكان آخر. الحفاظ على النظافة أمر ضروري لصحتك ورفاهيتك، ولهذا نقدم مجموعة واسعة من خدمات التنظيف الاحترافية.',
+    about_check1: 'تنظيف احترافي للأرضيات والسجاد',
+    about_check2: 'خدمات التنظيف العميق الشامل',
+    about_check3: 'استجابة سريعة وحجز فوري',
+    about_check4: 'جدول مرن يناسب احتياجاتك',
+    about_cta: 'احصل على عرض سعر مجاني',
+    stat_years: 'سنوات خبرة', stat_team: 'عضو في الفريق',
+    stat_clients: 'عميل راضٍ', stat_rating: 'تقييم جوجل',
+    services_label: 'خدماتنا', services_title: 'ماذا نقدم',
+    svc1_title: 'تنظيف المنازل',
+    svc1_desc: 'خدمات تنظيف شاملة للمنازل والفلل. مسح الغبار، التلميع، التعقيم — نتولى كل شيء لتستمتع براحتك.',
+    svc2_title: 'تنظيف المكاتب',
+    svc2_desc: 'حافظ على بيئة عمل احترافية وصحية. ننظف المكاتب وغرف الاجتماعات والمساحات المشتركة بكفاءة.',
+    svc3_title: 'تنظيف المفروشات',
+    svc3_desc: 'تنظيف احترافي للأرائك والسجاد والستائر وجميع المفروشات. نعيد النضارة لأثاثك.',
+    svc4_title: 'تنظيف الخزانات',
+    svc4_desc: 'تنظيف وتعقيم شامل لخزانات المياه لضمان مياه نظيفة وآمنة لمنزلك أو مبناك.',
+    svc5_title: 'الغسيل بالضغط',
+    svc5_desc: 'تنظيف بالضغط العالي للمناطق الخارجية والممرات والجدران وواجهات المباني. إزالة الأوساخ العنيدة.',
+    svc6_title: 'مكافحة الحشرات',
+    svc6_desc: 'حلول فعالة لمكافحة الحشرات للحفاظ على منزلك ومكتبك خالياً من الآفات. علاجات آمنة وموثوقة.',
+    feature_label: 'لماذا تختارنا',
+    feature_title: 'تنظيف احترافي، نتائج مثالية —<br>اكتشف الفرق مع حياة رويال',
+    feature_desc: 'من المنازل والمكاتب إلى المفروشات والخزانات، نقدم خدمات تنظيف احترافية في جميع أنحاء العين بعناية وموثوقية.',
+    feat1_title: 'تنظيف المنزل بالكامل',
+    feat1_desc: 'تنظيف شامل للمنازل والفلل — كل غرفة، كل زاوية، نظيفة ومنعشة.',
+    feat2_title: 'تنظيف الحدائق',
+    feat2_desc: 'صيانة وتنظيف المساحات الخارجية والحدائق للحفاظ عليها نظيفة وجذابة.',
+    feat3_title: 'تنظيف السجاد',
+    feat3_desc: 'تنظيف عميق للسجاد يزيل البقع والغبار والمواد المسببة للحساسية لمنزل أكثر صحة.',
+    contact_label: 'تواصل معنا',
+    contact_title: 'تواصل معنا اليوم — دعنا نساعدك في الحصول على مساحة أنظف!',
+    contact_desc: 'ثق بنا لنتولى الأمر حتى تتمكن من التركيز على ما يهمك. تواصل معنا اليوم ودعنا نحول منزلك أو فيلتك أو مكتبك.',
+    detail_phone: 'الهاتف', detail_whatsapp: 'واتساب',
+    detail_area: 'منطقة الخدمة', detail_area_val: 'العين، أبوظبي، الإمارات',
+    detail_hours: 'ساعات العمل', detail_hours_val: 'السبت – الخميس: 8:00 صباحاً – 8:00 مساءً',
+    form_title: 'اطلب عرض سعر مجاني',
+    form_subtitle: 'املأ التفاصيل أدناه وسنتواصل معك بسرعة.',
+    form_fname: 'الاسم الأول', form_fname_ph: 'اسمك الأول',
+    form_lname: 'اسم العائلة', form_lname_ph: 'اسم العائلة',
+    form_phone: 'رقم الهاتف', form_wa: 'رقم الواتساب',
+    form_type: 'نوع التنظيف', form_select: 'اختر الخدمة',
+    opt_home: 'تنظيف المنازل', opt_office: 'تنظيف المكاتب',
+    opt_upholstery: 'تنظيف المفروشات', opt_tank: 'تنظيف الخزانات',
+    opt_pressure: 'الغسيل بالضغط', opt_pest: 'مكافحة الحشرات',
+    opt_carpet: 'تنظيف السجاد', opt_garden: 'تنظيف الحدائق', opt_other: 'أخرى',
+    form_location: 'الموقع', form_location_ph: 'منطقتك في العين',
+    form_date: 'التاريخ المفضل', form_date_ph: 'يوم / شهر / سنة',
+    form_notes: 'ملاحظات إضافية', form_notes_ph: 'حجم العقار، طلبات خاصة، إلخ.',
+    form_submit: 'اطلب عرض سعر مجاني',
+    form_success: '&#10003; شكراً لك! سنتواصل معك قريباً عبر الواتساب أو الهاتف.',
+    reviews_label: 'آراء العملاء', reviews_title: 'ماذا يقول عملاؤنا',
+    reviews_more: 'عرض المزيد',
+    review1_text: '"أذهلني مستوى النظافة الذي حققته خدمة التنظيف لديهم. لقد بذلوا جهداً فوق المتوقع مع الاهتمام بكل التفاصيل. لم يبدُ منزلي بهذا الجمال من قبل. أوصي بشدة!"',
+    review1_avatar: 'أ', review1_name: 'أحمد س.', review1_role: 'مالك فيلا، العين',
+    review2_text: '"خدمة تنظيف النوافذ رائعة مع هذه الشركة، نوافذ كريستالية صافية والفرق الذي أحدثته في المظهر العام لمنزلي كان لا يصدق. لم أكن أسعد من ذلك!"',
+    review2_avatar: 'ج', review2_name: 'جون م.', review2_role: 'مستأجر شقة',
+    review3_text: '"سريعون وموثوقون! وجدت شركة حياة رويال للتنظيف ولم يخيبوا ظني. قاموا بتنظيف شامل لشقتنا عند الانتقال. الخدمة ممتازة كالجديدة. شكراً لكم!"',
+    review3_avatar: 'م', review3_name: 'ميكا ر.', review3_role: 'مدير عقارات',
+    cta_title: 'جدّد منطقتك مع<br><span>خبراء التنظيف</span> المتفانين لدينا',
+    cta_desc: 'تنظيف احترافي يحول مساحتك. احجز اليوم لمنزل أو فيلا أو مكتب نظيف ومتألق في العين.',
+    cta_book: 'احجز موعداً', cta_wa: 'تواصل عبر واتساب',
+    footer_desc: 'حياة رويال تقدم خدمات تنظيف احترافية في العين — تنظيف المنازل، المكاتب، المفروشات، الخزانات، الغسيل بالضغط، ومكافحة الحشرات. خدمة موثوقة واستجابة سريعة.',
+    footer_links: 'روابط سريعة', footer_aboutus: 'من نحن',
+    footer_areas: 'مناطق الخدمة', footer_services: 'خدماتنا',
+    footer_contact: 'تواصل معنا', footer_address: 'العين، أبوظبي، الإمارات',
+    footer_copy: '&copy; 2026 حياة رويال للتنظيف العام ذ.م.م. جميع الحقوق محفوظة.',
+    sticky_call: 'اتصل', sticky_wa: 'واتساب', sticky_quote: 'طلب عرض سعر'
+  },
+  en: {
+    topbar_address: 'Al Ain, Abu Dhabi, United Arab Emirates',
+    nav_home: 'Home', nav_services: 'Services', nav_about: 'About',
+    nav_areas: 'Areas', nav_reviews: 'Reviews', nav_contact: 'Contact',
+    nav_cta: 'Get in Touch',
+    hero_title: 'Let Us Handle the Mess — We\'ll Bring a Radiant Glow to Your Living Space',
+    hero_subtitle: 'Take a step towards a cleaner, fresher, and more inviting space with our top-notch cleaning services.',
+    hero_cta: 'Book an Appointment',
+    about_img_cta: 'Leave the Mess to Our Experts — Schedule a Cleaning Appointment Now!',
+    badge_a: 'A', badge_b: 'B', badge_c: 'C',
+    badge_count: '20+ Team', badge_label: 'Professional Staff',
+    about_label: 'About Us',
+    about_title: 'Why You Should Choose Hayat Royal',
+    about_desc: 'We understand the importance of a clean and healthy environment, whether it\'s your home, office, or any other space. Maintaining cleanliness is essential for your well-being, and that\'s why we offer a range of professional cleaning services.',
+    about_check1: 'Professional Floor & Carpet Cleaning',
+    about_check2: 'Full Deep Cleaning Services',
+    about_check3: 'Fast Response & Booking',
+    about_check4: 'Flexible Schedule That Works for You',
+    about_cta: 'Get a Free Quote',
+    stat_years: 'Years Experience', stat_team: 'Team Members',
+    stat_clients: 'Satisfied Clients', stat_rating: 'Google Rating',
+    services_label: 'Our Services', services_title: 'What We Do',
+    svc1_title: 'Home Cleaning',
+    svc1_desc: 'Complete housekeeping services for homes and villas. Dusting, mopping, sanitizing — we handle it all so you can relax.',
+    svc2_title: 'Office Cleaning',
+    svc2_desc: 'Keep your workspace professional and hygienic. We clean offices, meeting rooms, and common areas efficiently.',
+    svc3_title: 'Upholstery Cleaning',
+    svc3_desc: 'Professional cleaning for sofas, carpets, curtains, and all upholstered furniture. Restoring freshness to your furnishings.',
+    svc4_title: 'Tank Cleaning',
+    svc4_desc: 'Thorough water tank cleaning and sanitization to ensure safe, clean water for your home or building.',
+    svc5_title: 'Pressure Washing',
+    svc5_desc: 'High-pressure cleaning for outdoor areas, driveways, walls, and building exteriors. Removing stubborn dirt and grime.',
+    svc6_title: 'Pest Control',
+    svc6_desc: 'Effective pest control solutions to keep your home and office free from insects and pests. Safe and reliable treatments.',
+    feature_label: 'Why Choose Us',
+    feature_title: 'Expert Cleaning, Flawless Results —<br>Discover the Difference with Hayat Royal',
+    feature_desc: 'From homes and offices to upholstery and tanks, we deliver professional cleaning across Al Ain with care and reliability.',
+    feat1_title: 'Full House Cleaning',
+    feat1_desc: 'Complete home and villa cleaning — every room, every corner, spotless and fresh.',
+    feat2_title: 'Garden Cleaning',
+    feat2_desc: 'Outdoor and garden maintenance to keep your exterior spaces clean and inviting.',
+    feat3_title: 'Carpet Cleaning',
+    feat3_desc: 'Deep carpet cleaning that removes stains, dust, and allergens for a healthier home.',
+    contact_label: 'Contact Us',
+    contact_title: 'Contact Us Today — Let Us Assist You in Getting a Tidier Space!',
+    contact_desc: 'Trust us to handle the dirt so you can focus on what matters most. Reach out today and let us transform your home, villa, or office.',
+    detail_phone: 'Phone', detail_whatsapp: 'WhatsApp',
+    detail_area: 'Service Area', detail_area_val: 'Al Ain, Abu Dhabi, UAE',
+    detail_hours: 'Business Hours', detail_hours_val: 'Saturday – Thursday: 8:00 AM – 8:00 PM',
+    form_title: 'Request a Free Quote',
+    form_subtitle: 'Fill in the details below and we\'ll get back to you quickly.',
+    form_fname: 'First Name', form_fname_ph: 'Your first name',
+    form_lname: 'Last Name', form_lname_ph: 'Your last name',
+    form_phone: 'Phone Number', form_wa: 'WhatsApp Number',
+    form_type: 'Type of Cleaning', form_select: 'Select a service',
+    opt_home: 'Home Cleaning', opt_office: 'Office Cleaning',
+    opt_upholstery: 'Upholstery Cleaning', opt_tank: 'Tank Cleaning',
+    opt_pressure: 'Pressure Washing', opt_pest: 'Pest Control',
+    opt_carpet: 'Carpet Cleaning', opt_garden: 'Garden Cleaning', opt_other: 'Other',
+    form_location: 'Location', form_location_ph: 'Your area in Al Ain',
+    form_date: 'Preferred Date', form_date_ph: 'DD / MM / YYYY',
+    form_notes: 'Additional Notes', form_notes_ph: 'Property size, special requests, etc.',
+    form_submit: 'Request a Free Quote',
+    form_success: '&#10003; Thank you! We\'ll contact you shortly via WhatsApp or phone.',
+    reviews_label: 'Testimonials', reviews_title: 'Best Clients — Our Clients',
+    reviews_more: 'View More',
+    review1_text: '"I was amazed by the level of cleanliness achieved by their cleaning service. They went above and beyond, paying attention to every detail. My home has never looked better. Highly recommended!"',
+    review1_avatar: 'A', review1_name: 'Ahmed S.', review1_role: 'Villa Owner, Al Ain',
+    review2_text: '"The window cleaning service possibilities are limitless with this company, with wonderful crystal clear and the difference it made to the overall appearance of my home was incredible. I couldn\'t be happier."',
+    review2_avatar: 'J', review2_name: 'John M.', review2_role: 'Apartment Tenant',
+    review3_text: '"Fast and reliable! I found Hayat Royal cleaning and they did not disappoint. They managed extensive move-in cleaning for our flat. Service was good as new. Thank you!"',
+    review3_avatar: 'M', review3_name: 'Mika R.', review3_role: 'Property Manager',
+    cta_title: 'Revitalize Your Area with Our<br>Dedicated <span>Cleaning Experts</span>',
+    cta_desc: 'Professional cleaning that transforms your space. Book today for a spotless home, villa, or office in Al Ain.',
+    cta_book: 'Book an Appointment', cta_wa: 'WhatsApp Us',
+    footer_desc: 'Hayat Royal provides professional cleaning services in Al Ain — housekeeping, office cleaning, upholstery, tank cleaning, pressure washing, and pest control. Reliable service, quick response.',
+    footer_links: 'Quick Links', footer_aboutus: 'About Us',
+    footer_areas: 'Service Areas', footer_services: 'Services',
+    footer_contact: 'Contact Us', footer_address: 'Al Ain, Abu Dhabi, UAE',
+    footer_copy: '&copy; 2026 Hayat Royal General Cleaning L.L.C. All Rights Reserved.',
+    sticky_call: 'Call', sticky_wa: 'WhatsApp', sticky_quote: 'Get Quote'
+  }
+};
+
+/* ========== LANGUAGE SWITCHER ========== */
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  const html = document.documentElement;
+
+  // Direction & lang attribute
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  // Toggle active button
+  document.getElementById('langEN').classList.toggle('active', lang === 'en');
+  document.getElementById('langAR').classList.toggle('active', lang === 'ar');
+
+  // Update page title
+  document.title = lang === 'ar'
+    ? 'حياة رويال لخدمات التنظيف - تنظيف احترافي في العين'
+    : 'Hayat Royal Cleaning Services - Professional Cleaning in Al Ain';
+
+  // Update all [data-i18n] elements
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      if (el.hasAttribute('data-i18n-html') || t[key].includes('<br>') || t[key].includes('<span>')) {
+        el.innerHTML = t[key];
+      } else {
+        el.innerHTML = t[key];
+      }
+    }
+  });
+
+  // Update all [data-i18n-placeholder] elements
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) {
+      el.placeholder = t[key];
+    }
+  });
+
+  // Adjust team badge position for RTL
+  const badge = document.querySelector('.team-badge');
+  if (badge) {
+    if (lang === 'ar') {
+      badge.style.right = 'auto';
+      badge.style.left = '-16px';
+    } else {
+      badge.style.left = 'auto';
+      badge.style.right = '-16px';
+    }
+  }
+
+  // Adjust badge-b and badge-c margin for RTL
+  document.querySelectorAll('.badge-b, .badge-c').forEach(el => {
+    if (lang === 'ar') {
+      el.style.marginLeft = '0';
+      el.style.marginRight = '-10px';
+    } else {
+      el.style.marginRight = '0';
+      el.style.marginLeft = '-10px';
+    }
+  });
+}
+
+/* ========== HAMBURGER ========== */
+document.getElementById('hamburger').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ========== NAVBAR SCROLL ========== */
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 100) { navbar.classList.add('scrolled'); }
+  else { navbar.classList.remove('scrolled'); }
+});
+
+/* ========== SMOOTH SCROLL ========== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
